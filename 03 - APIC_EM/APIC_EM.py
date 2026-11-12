@@ -15,6 +15,7 @@
 """
 ## Importando modulos .........................................................................................................................
 import msvcrt
+import getpass
 import json
 import requests
 from tabulate import*, tabulate
@@ -42,6 +43,7 @@ def logo():
     print("                 ;dOXNWWWWWK,    .OWWK;    .xNNXXNWNKx;..     .cxKNWWWWWNd.    .,o0XWWWWWNX0d;.          ")
     print("                   ..,;::;;'      ';;,.     .;;;:;;'.            .';;:;;,.        ..,;;:;,..             \n\n\n")
     return
+clave=getpass.getpass("Contraseña del sandbox: ")
 ## Solcicitud ticket APIC-EM ..................................................................................................................
 def get_ticket():
     ok=True
@@ -53,7 +55,7 @@ def get_ticket():
     }
     body_json = {
         "username" : "devnetuser",
-        "password" : "********"
+        "password" : clave
     }
     # Respuesta solicitud ..............................................................
     resp = requests.post(api_url, json.dumps(body_json), headers=headers, verify=False)

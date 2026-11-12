@@ -23,6 +23,7 @@ from ncclient import manager
 import xmltodict
 import xml.dom.minidom
 import msvcrt
+import getpass
 import tabulate
 import requests
 import urllib.parse
@@ -57,6 +58,7 @@ def logo():
 ## Titulo de script .........................................................................................................................
 def titulo():
     print("\n"+"    NETWORKING_CSR1000V\n"+"    "+"-"*19)
+clave=getpass.getpass("Contraseña del sandbox: ")
 ## Parametros de conexion .................................................................................................................
 #SSH..................................................
 con_ssh=ConnectHandler(
@@ -64,7 +66,7 @@ con_ssh=ConnectHandler(
     host='sbx-iosxr-mgmt.cisco.com',
     port=8181,
     username='admin',
-    password='********')
+    password=clave)
 def show_start():
     print("Enviando show startup-config")
     output=con_ssh.send_command("show startup-config")
@@ -183,7 +185,7 @@ def yanin1():
         host="ios-xe-mgmt.cisco.com",
         port=10000,
         username="developer",
-        password="********",
+        password=clave,
         hostkey_verify=False
         )
     print(" - Capabilities compatibles con este dispositivo. (Modelos YANG):")
@@ -195,7 +197,7 @@ def yanint():
     ## variable de ManagerConenect.................................................................... 
     requests.packages.urllib3.disable_warnings()
     api_url = "https://10.10.20.48/restconf/data/interfaces/interface"
-    basic_auth=("developer","********")
+    basic_auth=("developer",clave)
     headers={
         "Accept":"application/yang-data+json",
         "Content-Type":"application/yang-data+json"
@@ -239,7 +241,7 @@ def yaninr():
         host="10.10.20.48",
         port=10000,
         username="developer",
-        password="********",
+        password=clave,
         hostkey_verify=True)
     ## FILTRO ........................................................................
     netconf_filter="""
